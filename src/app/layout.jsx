@@ -1,6 +1,6 @@
 import { Montserrat } from 'next/font/google'
 import '@/styles/globals.css'
-// import { Toaster } from "@/components/ui/sonner"
+import { MoneyProvider } from '@/context/MoneyContext'
 
 const montserrat = Montserrat({
   variable: '--font-montserrat',
@@ -22,8 +22,9 @@ export default function RootLayout({ children }) {
           antialiased
         `}
       >
-        {children}
-          {/* <Toaster  richColors expand /> */}
+        <MoneyProvider>
+          {children}
+        </MoneyProvider>
       </body>
     </html>
   )
