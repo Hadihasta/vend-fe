@@ -1,17 +1,22 @@
 'use client'
 
-import MoneyButton from "./MoneyButton"
+import MoneyButton from './MoneyButton'
+import { useMoney } from '@/context/MoneyContext'
 
 const DENOMS = [2000, 5000, 10000, 20000, 50000]
 
 export default function PaymentPanel() {
+  const { totalMoney, resetMoney } = useMoney()
+
   return (
     <div className="space-y-6">
-      
+
       {/* Total Money */}
       <div className="bg-white rounded p-4 shadow">
         <p className="text-gray-500">Total Uang</p>
-        <h2 className="text-2xl font-bold">Rp 0</h2>
+        <h2 className="text-2xl font-bold">
+          Rp {totalMoney.toLocaleString('id-ID')}
+        </h2>
       </div>
 
       {/* Money Buttons */}
@@ -22,9 +27,13 @@ export default function PaymentPanel() {
       </div>
 
       {/* Return Button */}
-      <button className="w-full bg-red-500 text-white py-3 rounded">
+      <button
+        onClick={resetMoney}
+        className="w-full bg-red-500 text-white py-3 rounded"
+      >
         Kembalikan Uang
       </button>
+
     </div>
   )
 }

@@ -7,13 +7,10 @@ const instance = axios.create({
   timeout: 10000,
 })
 
-/**
- * REQUEST INTERCEPTOR
- * Pasang Bearer Token dari localStorage
- */
+
 instance.interceptors.request.use(
   (config) => {
-    // Pastikan hanya jalan di browser (Next.js safe)
+  
     if (typeof window !== "undefined") {
       const token = localStorage.getItem("token")
 
@@ -27,10 +24,7 @@ instance.interceptors.request.use(
   (error) => Promise.reject(error)
 )
 
-/**
- * RESPONSE INTERCEPTOR (optional)
- * Auto-handle 401 / token expired
- */
+
 instance.interceptors.response.use(
   (response) => response,
   (error) => {
@@ -39,9 +33,9 @@ instance.interceptors.response.use(
       error.response.status === 401 &&
       typeof window !== "undefined"
     ) {
-      // Optional: clear token & redirect
+    
       localStorage.removeItem("token")
-      // window.location.href = "/login"
+   
     }
 
     return Promise.reject(error)

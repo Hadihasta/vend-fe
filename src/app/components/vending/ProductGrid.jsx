@@ -3,45 +3,49 @@ import { useState, useEffect } from 'react'
 import ProductCard from './ProductCard'
 import { getProduct } from '@/services/productService'
 
-const PRODUCTS = [
-  {
-    id: 1,
-    name: 'Fruit Tea',
-    price: 7000,
-    stock: 10,
-    image: '/asset/product/fruit tea.jpg',
-  },
-  {
-    id: 2,
-    name: 'Fanta',
-    price: 8000,
-    stock: 5,
-    image: '/asset/product/fanta.jpg',
-  },
-]
-
 export default function ProductGrid() {
+  const [products, setProducts] = useState([])
 
-  
-  useEffect(() => {
-    const getMasterProduct = async () => {
-      try {
-        const res = await getProduct()
-        console.log(res)
-      } catch (error) {
-        console.log(error)
-      }
+  const fetchProducts = async () => {
+    try {
+      const res = await getProduct()
+
+      const mappedProducts = res.data.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        stock: item.stock,
+        image: item.image ?? '',
+      }))
+
+      setProducts(mappedProducts)
+    } catch (error) {
+      console.error(error)
     }
+  }
 
-    getMasterProduct()
+  useEffect(() => {
+    fetchProducts()
   }, [])
+
+
+  const handleBuySuccess = (productId, qty) => {
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.id === productId
+          ? { ...p, stock: p.stock - qty }
+          : p
+      )
+    )
+  }
 
   return (
     <div className="grid grid-cols-2 gap-6">
-      {PRODUCTS.map((item) => (
+      {products.map((item) => (
         <ProductCard
           key={item.id}
           product={item}
+          onBuySuccess={handleBuySuccess}
         />
       ))}
     </div>
