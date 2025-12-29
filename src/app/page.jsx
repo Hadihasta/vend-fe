@@ -1,5 +1,6 @@
 import Image from "next/image";
 
+
 export default function Home() {
   return (
     <main className=" min-h-screen  flex-row">
@@ -19,6 +20,12 @@ export default function Home() {
           </div>
           <div id='input-group'>
             {/* <LoginForm/> */}
+            <Image
+           src="/asset/product/fruit tea.jpg"
+            alt="fanta"
+            width={250}
+            height={250}
+            />
           </div>
           </div>
       </div>
