@@ -1,0 +1,149 @@
+@import 'tailwindcss';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* color */
+  --color-primaryOrange: #fd5725;
+  --color-primaryBlue: #2e74b2;
+  --color-secondaryBlue: #1e40af;
+  --color-secondaryOrange: #e34e21;
+  --color-white: #ffffff;
+  --color-borderDefault: #e0e0e0;
+  --color-borderFocus: #000000;
+  --color-grayDisable: #b2b2b2;
+  --color-grayBackground: #e0e0e0;
+  --color-backgroundGray: #f1f3fc;
+  --color-flamingo-900: #7e1810;
+  --color-flamingo-50: #fff4ed;
+  --color-greenBackground: #ebf9f1;
+  --color-greenText: #1f9254;
+
+  /* --color-background: var(--background);
+  --color-foreground: var(--foreground); */
+
+  /* font */
+  --font-montserrat: 'Montserrat', sans-serif;
+}
+
+@theme {
+  --animate-fade-in: fade-in 1s ease-out forwards;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+
+body {
+  font-family: var(--font-montserrat), sans-serif;
+}
+
+/* Base style :: Start  */
+/* Layout */
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.flex-row {
+  display: flex;
+  flex-direction: row;
+}
+
+.flex-start {
+  display: flex;
+  align-items: center;
+}
+
+.flex-row-center {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+}
+
+.flex-space-beetween {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: space-between !important;
+}
+
+.flex-row-middle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* width */
+.vw-40 {
+  width: 40vw;
+}
+
+.vw-60 {
+  width: 60vw;
+}
+
+.vw-100 {
+  width: 100vw;
+}
+
+/* height */
+
+/* Border radius default*/
+
+/* rounded-xs    0.125rem (2px) */
+/* rounded-sm   0.25rem (4px) */
+/* rounded-md (6px) */
+/*  rounded-lg (8px) */
+/*  rounded-xl 0.75rem (12px) */
+/*  rounded-2xl (16px) */
+/*  rounded-3xl  1.5rem (24px) */
+/*  rounded-4xl  2rem (32px) */
+
+/* font-size */
+/* text-xs (12px) */
+/* text-sm (14px) */
+/* text-base (16px) */
+/* text-lg (18px) */
+/* text-xl (20px) */
+/* text-2xl (24px) */
+/* padding */
+
+.p-60 {
+  padding: 60px;
+}
+
+/* Label  */
+.page_label {
+  font-weight: 700;
+  font-size: 32px;
+}
+
+.input_label {
+  font-weight: 700;
+  font-size: 14px;
+}
+.modal_label {
+  font-weight: 700;
+  font-size: 24px;
+}
+
+.warning_label {
+  font-size: 12px;
+  color: red;
+  font-weight: 500;
+}
+
+/* Base style :: End  */
