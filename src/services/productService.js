@@ -9,7 +9,6 @@ export const getProduct = async () => {
   }
 }
 
-
 export const buyProduct = async (body) => {
   try {
     const res = await instance.post('/product/buy-product-stock', body)
@@ -19,3 +18,11 @@ export const buyProduct = async (body) => {
   }
 }
 
+export const updateProductStock = async (body) => {
+  try {
+    const res = await instance.put('/product/update-product-stock', body)
+    return res.data
+  } catch (error) {
+    throw error
+  }
+}
